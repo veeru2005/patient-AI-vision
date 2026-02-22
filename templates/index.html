@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Patient Monitor — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hospital: {
+                            cream: '#FAF8F5',
+                            light: '#F0EDE8',
+                            green: '#2D8B5E',
+                            'green-light': '#E8F5EE',
+                            'green-dark': '#1E5F3F',
+                            mint: '#A8E6CF',
+                            teal: '#3AAFA9',
+                            red: '#E63946',
+                            'red-light': '#FFF0F0',
+                            orange: '#F4A261',
+                            'orange-light': '#FFF4E6',
+                            blue: '#457B9D',
+                            'blue-light': '#E8F4FD',
+                            dark: '#1D3557',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .alert-slide { animation: slideIn 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes slideIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to   { transform: translateX(0);   opacity: 1; }
+        }
+        .toast-bar { transition: none; }
+        .card-glow-critical { box-shadow: 0 0 20px rgba(230,57,70,0.3); }
+        .card-glow-warning { box-shadow: 0 0 20px rgba(244,162,97,0.3); }
+        .metric-card { transition: all 0.3s ease; }
+        .metric-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .status-bar { backdrop-filter: blur(10px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F0EDE8; }
+        ::-webkit-scrollbar-thumb { background: #2D8B5E; border-radius: 3px; }
+        .feed-container { position: relative; }
+        .feed-container img { border-radius: 12px; }
+        .feed-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; 
+            background: linear-gradient(transparent, rgba(0,0,0,0.7)); border-radius: 0 0 12px 12px; }
+    </style>
+</head>
+<body class="bg-hospital-cream min-h-screen">
+
+<!-- ═══ Top Navigation Bar ═══ -->
+<nav class="bg-white border-b border-hospital-light shadow-sm sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-hospital-green rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold text-hospital-dark">AI Patient Vision</h1>
+                <p class="text-xs text-gray-500">Enhanced Monitoring System</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="connectionStatus" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-hospital-green-light text-hospital-green text-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-hospital-green pulse-dot"></span>
+                Connected
+            </div>
+            <div id="smsStatus" class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-500">
+                SMS: Loading...
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══ Status Bar ═══ -->
+<div class="bg-white/80 status-bar border-b border-hospital-light">
+    <div class="max-w-screen-2xl mx-auto px-4 py-2 flex items-center justify-between text-sm">
+        <div class="flex items-center gap-6">
+            <span class="text-gray-500">Patient: <strong id="patientNameBar" class="text-hospital-dark">Patient 001</strong></span>
+            <span class="text-gray-500">Room: <strong id="patientRoomBar" class="text-hospital-dark">Room 101</strong></span>
+            <span class="text-gray-500">Uptime: <strong id="uptimeBar" class="text-hospital-dark">00:00</strong></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="monitorStatus" class="font-medium text-gray-400">⏸ Stopped</span>
+            <span id="currentTime" class="text-gray-400"></span>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Main Content ═══ -->
+<main class="max-w-screen-2xl mx-auto px-4 py-6">
+
+    <!-- Control Buttons -->
+    <div class="flex items-center gap-3 mb-6">
+        <button onclick="startMonitoring()" id="btnStart"
+            class="px-6 py-2.5 bg-hospital-green text-white rounded-xl font-semibold shadow-md hover:bg-hospital-green-dark transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Start Monitoring
+        </button>
+        <button onclick="stopMonitoring()" id="btnStop"
+            class="px-6 py-2.5 bg-hospital-red text-white rounded-xl font-semibold shadow-md hover:bg-red-700 transition flex items-center gap-2 opacity-50 cursor-not-allowed" disabled>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+            Stop Monitoring
+        </button>
+        <button onclick="resetSystem()" class="px-4 py-2.5 bg-gray-200 text-gray-700 rounded-xl font-medium hover:bg-gray-300 transition text-sm">
+            ↻ Reset
+        </button>
+    </div>
+
+    <!-- Grid: Camera + Vitals -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 items-stretch">
+
+        <!-- Camera Feed -->
+        <div class="flex flex-col">
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-hospital-light flex flex-col flex-1">
+                <div class="px-5 py-3 border-b border-hospital-light flex items-center justify-between">
+                    <h2 class="font-semibold text-hospital-dark flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-hospital-red pulse-dot" id="liveDot"></span>
+                        Live Camera Feed
+                    </h2>
+                    <span id="frameCount" class="text-xs text-gray-400">Frame: 0</span>
+                </div>
+                <div class="feed-container bg-gray-900 flex-1 flex items-center justify-center overflow-hidden" style="min-height:300px; max-height:480px;">
+                    <img id="videoFeed" src="" alt="Camera Feed" class="w-full h-full object-contain hidden" style="max-height:100%;">
+                    <div id="videoPlaceholder" class="text-center text-gray-400">
+                        <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <p class="text-sm">Click <strong>Start Monitoring</strong> to begin</p>
+                    </div>
+                    <div class="feed-overlay hidden" id="feedOverlay">
+                        <div class="flex justify-between items-end text-white text-xs">
+                            <div>
+                                <span id="overlayStatus" class="px-2 py-0.5 rounded-full bg-green-500/80 font-medium">NORMAL</span>
+                            </div>
+                            <span id="overlayTime" class="opacity-75"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vital Signs Panel — 2-column grid -->
+        <div class="grid grid-cols-2 gap-4 auto-rows-min">
+            <!-- EAR (full width) -->
+            <div class="col-span-2 metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="earCard">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Eye Aspect Ratio</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium" id="earStatus">Normal</span>
+                </div>
+                <div class="text-3xl font-bold text-hospital-dark" id="earValue">0.00</div>
+                <div class="mt-2 text-xs text-gray-400">Threshold: &lt; 0.20 = Eyes Closed</div>
+                <div class="mt-2 w-full bg-gray-100 rounded-full h-2">
+                    <div id="earBar" class="bg-hospital-green rounded-full h-2 transition-all" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <!-- Breathing Rate -->
+            <div class="metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="brCard">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Breathing Rate</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium" id="brStatus">Normal</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-3xl font-bold text-hospital-dark" id="brValue">0</span>
+                    <span class="text-sm text-gray-400">BPM</span>
+                </div>
+                <div class="mt-2 text-xs text-gray-400">Normal: 12–20 BPM</div>
+            </div>
+
+            <!-- SpO2 -->
+            <div class="metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="spo2Card">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">SpO₂ Estimation</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium" id="spo2Status">Normal</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-3xl font-bold text-hospital-dark" id="spo2Value">98</span>
+                    <span class="text-sm text-gray-400">%</span>
+                </div>
+                <div class="mt-2 w-full bg-gray-100 rounded-full h-2">
+                    <div id="spo2Bar" class="bg-hospital-teal rounded-full h-2 transition-all" style="width: 98%"></div>
+                </div>
+            </div>
+
+            <!-- Consciousness -->
+            <div class="metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="consCard">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Consciousness</span>
+                </div>
+                <div class="text-2xl font-bold text-hospital-green" id="consValue">AWAKE</div>
+                <div class="mt-1 text-xs text-gray-400">Head: <span id="headPos">NORMAL</span> · Gaze: <span id="gazeDir">CENTER</span></div>
+            </div>
+
+            <!-- Stress / Anxiety -->
+            <div class="metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="stressCard">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Stress / Anxiety</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium" id="stressStatus">Normal</span>
+                </div>
+                <div class="text-2xl font-bold text-hospital-green" id="stressValue">NORMAL</div>
+                <div class="mt-1 text-xs text-gray-400">Breathing &amp; restlessness</div>
+            </div>
+
+            <!-- Apnea Status (full width) -->
+            <div class="col-span-2 metric-card bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="apneaCard">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Apnea Status</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full font-medium" id="ahiBadge">AHI: 0</span>
+                </div>
+                <div class="text-2xl font-bold text-hospital-green" id="apneaStatus">NORMAL</div>
+                <div class="mt-1 grid grid-cols-2 gap-2 text-xs text-gray-500">
+                    <div>Apnea Events: <strong id="apneaCount" class="text-hospital-dark">0</strong></div>
+                    <div>Hypopnea: <strong id="hypopneaCount" class="text-hospital-dark">0</strong></div>
+                    <div>Severity: <strong id="severityLevel" class="text-hospital-green">NORMAL</strong></div>
+                    <div>No-breath: <strong id="timeSinceBreath" class="text-hospital-dark">0s</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark mb-3 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-hospital-teal"></span>
+                Breathing Rate (Live)
+            </h3>
+            <canvas id="breathingChart" height="200"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark mb-3 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-hospital-blue"></span>
+                SpO₂ Level (Live)
+            </h3>
+            <canvas id="spo2Chart" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Alerts & Patient Info Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+        <!-- Alert History -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border border-hospital-light">
+            <div class="px-5 py-3 border-b border-hospital-light flex items-center justify-between">
+                <h3 class="font-semibold text-hospital-dark">🔔 Alert History</h3>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-hospital-red-light text-hospital-red font-medium" id="alertCountBadge">0 alerts</span>
+            </div>
+            <div class="p-4 max-h-80 overflow-y-auto" id="alertList">
+                <p class="text-gray-400 text-sm text-center py-8">No alerts yet. Start monitoring to detect events.</p>
+            </div>
+        </div>
+
+        <!-- Patient Information -->
+        <div class="bg-white rounded-2xl shadow-md border border-hospital-light">
+            <div class="px-5 py-3 border-b border-hospital-light">
+                <h3 class="font-semibold text-hospital-dark">👤 Patient Information</h3>
+            </div>
+            <div class="p-4 space-y-3">
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Name</label>
+                    <input type="text" id="patientName" value="Patient 001"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Room</label>
+                    <input type="text" id="patientRoom" value="Room 101"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Age</label>
+                    <input type="number" id="patientAge" value="0"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Conditions</label>
+                    <input type="text" id="patientConditions" placeholder="e.g. Sleep Apnea, Hypertension"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Doctor</label>
+                    <input type="text" id="patientDoctor" placeholder="Dr. Smith"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-gray-500 uppercase">Emergency Contact</label>
+                    <input type="text" id="patientEmergency" placeholder="+1234567890"
+                        class="w-full mt-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-hospital-green focus:border-transparent">
+                </div>
+                <button onclick="savePatient()" class="w-full py-2 bg-hospital-green text-white rounded-lg text-sm font-medium hover:bg-hospital-green-dark transition">
+                    Save Patient Info
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apnea Events Table -->
+    <div class="bg-white rounded-2xl shadow-md border border-hospital-light mb-6">
+        <div class="px-5 py-3 border-b border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark">📋 Apnea / Hypopnea Event Log</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-hospital-light text-gray-600">
+                    <tr>
+                        <th class="text-left px-4 py-2 font-medium">#</th>
+                        <th class="text-left px-4 py-2 font-medium">Type</th>
+                        <th class="text-left px-4 py-2 font-medium">Duration</th>
+                        <th class="text-left px-4 py-2 font-medium">Time</th>
+                    </tr>
+                </thead>
+                <tbody id="apneaEventsTable" class="divide-y divide-gray-100">
+                    <tr><td colspan="4" class="px-4 py-6 text-center text-gray-400">No events recorded</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<!-- ═══ Footer ═══ -->
+<footer class="bg-white border-t border-hospital-light py-4 text-center text-xs text-gray-400">
+    AI Patient Vision System — Enhanced Monitoring · Built with MediaPipe · OpenCV · Flask
+</footer>
+
+<!-- ═══ Alert Toast Container ═══ -->
+<div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-3 w-96"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,2256 @@
+[
+  {
+    "id": 1771694822876,
+    "date": "2026-02-21",
+    "time_start": "22:55:17",
+    "time_end": "22:57:02",
+    "patient": {
+      "name": "Patient 001",
+      "room": "Room 101",
+      "age": 0,
+      "conditions": "",
+      "doctor": "",
+      "emergency_contact": ""
+    },
+    "duration_min": 1.7,
+    "face_detected_pct": 99.1,
+    "consciousness": {
+      "awake_pct": 91.2,
+      "drowsy_pct": 8.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.278,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 2,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771694820.55093,
+        "time_str": "2026-02-21 22:57:00",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "DROWSY",
+        "message": "Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771694820.119253,
+        "time_str": "2026-02-21 22:57:00",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "22:57:00",
+        "timestamp": 1771694820.551022,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "22:57:00",
+        "timestamp": 1771694820.1193368,
+        "type": "DROWSY",
+        "message": "Patient appears drowsy",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 1771695549311,
+    "date": "2026-02-21",
+    "time_start": "23:04:11",
+    "time_end": "23:09:09",
+    "patient": {
+      "name": "Patient 001",
+      "room": "Room 101",
+      "age": 0,
+      "conditions": "",
+      "doctor": "",
+      "emergency_contact": ""
+    },
+    "duration_min": 5.0,
+    "face_detected_pct": 99.8,
+    "consciousness": {
+      "awake_pct": 95.1,
+      "drowsy_pct": 4.4,
+      "unconscious_pct": 0.2
+    },
+    "vitals_avg": {
+      "ear": 0.3,
+      "breathing_rate_bpm": 59.9,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 4,
+        "type": "UNCONSCIOUS",
+        "message": "Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695534.963557,
+        "time_str": "2026-02-21 23:08:54",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695528.954551,
+        "time_str": "2026-02-21 23:08:48",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "DROWSY",
+        "message": "Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695525.612867,
+        "time_str": "2026-02-21 23:08:45",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695521.8568451,
+        "time_str": "2026-02-21 23:08:41",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "23:08:55",
+        "timestamp": 1771695535.870028,
+        "type": "UNCONSCIOUS",
+        "message": "Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "23:08:48",
+        "timestamp": 1771695528.954635,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:08:45",
+        "timestamp": 1771695525.612946,
+        "type": "DROWSY",
+        "message": "Patient appears drowsy",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:08:41",
+        "timestamp": 1771695521.856936,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      }
+    ]
+  },
+  {
+    "id": 1771695647452,
+    "date": "2026-02-21",
+    "time_start": "23:09:09",
+    "time_end": "23:10:47",
+    "patient": {
+      "name": "Patient 001",
+      "room": "Room 101",
+      "age": 0,
+      "conditions": "",
+      "doctor": "",
+      "emergency_contact": ""
+    },
+    "duration_min": 1.6,
+    "face_detected_pct": 100.0,
+    "consciousness": {
+      "awake_pct": 100.0,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.334,
+      "breathing_rate_bpm": 57.4,
+      "spo2": 97.7,
+      "spo2_min": 95.4
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 1,
+    "ahi": 168.7,
+    "severity": "SEVERE",
+    "alerts": [
+      {
+        "id": 4,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695642.052881,
+        "time_str": "2026-02-21 23:10:42",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HYPOPNEA",
+        "message": "Low breathing \u2014 5s without normal breath",
+        "severity": "CRITICAL",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695635.885767,
+        "time_str": "2026-02-21 23:10:35",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695626.1183748,
+        "time_str": "2026-02-21 23:10:26",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695574.236851,
+        "time_str": "2026-02-21 23:09:34",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "23:10:42",
+        "timestamp": 1771695642.052959,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "23:10:36",
+        "timestamp": 1771695636.726516,
+        "type": "HYPOPNEA",
+        "message": "Hypopnea event \u2014 5s",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "23:10:26",
+        "timestamp": 1771695626.1184509,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:09:34",
+        "timestamp": 1771695574.236939,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 1771695715946,
+    "date": "2026-02-21",
+    "time_start": "23:09:09",
+    "time_end": "23:11:55",
+    "patient": {
+      "name": "Patient 001",
+      "room": "Room 101",
+      "age": 0,
+      "conditions": "",
+      "doctor": "",
+      "emergency_contact": ""
+    },
+    "duration_min": 2.8,
+    "face_detected_pct": 99.9,
+    "consciousness": {
+      "awake_pct": 99.9,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.334,
+      "breathing_rate_bpm": 57.3,
+      "spo2": 97.7,
+      "spo2_min": 95.4
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 4,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695642.052881,
+        "time_str": "2026-02-21 23:10:42",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HYPOPNEA",
+        "message": "Low breathing \u2014 5s without normal breath",
+        "severity": "CRITICAL",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695635.885767,
+        "time_str": "2026-02-21 23:10:35",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695626.1183748,
+        "time_str": "2026-02-21 23:10:26",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Patient 001",
+        "room": "Room 101",
+        "timestamp": 1771695574.236851,
+        "time_str": "2026-02-21 23:09:34",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "23:10:42",
+        "timestamp": 1771695642.052959,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "23:10:36",
+        "timestamp": 1771695636.726516,
+        "type": "HYPOPNEA",
+        "message": "Hypopnea event \u2014 5s",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "23:10:26",
+        "timestamp": 1771695626.1184509,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:09:34",
+        "timestamp": 1771695574.236939,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 1771696209487,
+    "date": "2026-02-21",
+    "time_start": "23:18:06",
+    "time_end": "23:20:09",
+    "patient": {
+      "name": "Ashley Parker",
+      "room": "Room 133",
+      "age": 35,
+      "conditions": "None reported",
+      "doctor": "Dr. Garcia",
+      "emergency_contact": "+1-643-443-7696"
+    },
+    "duration_min": 2.0,
+    "face_detected_pct": 58.9,
+    "consciousness": {
+      "awake_pct": 58.9,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.332,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 4,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Ashley Parker",
+        "room": "Room 133",
+        "timestamp": 1771696203.01589,
+        "time_str": "2026-02-21 23:20:03",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Ashley Parker",
+        "room": "Room 133",
+        "timestamp": 1771696184.146595,
+        "time_str": "2026-02-21 23:19:44",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Ashley Parker",
+        "room": "Room 133",
+        "timestamp": 1771696150.148604,
+        "time_str": "2026-02-21 23:19:10",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Ashley Parker",
+        "room": "Room 133",
+        "timestamp": 1771696096.544578,
+        "time_str": "2026-02-21 23:18:16",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "23:20:03",
+        "timestamp": 1771696203.015973,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "23:19:44",
+        "timestamp": 1771696184.146684,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:19:10",
+        "timestamp": 1771696150.148698,
+        "type": "HEAD_TILTED",
+        "message": "Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "23:18:16",
+        "timestamp": 1771696096.544672,
+        "type": "MOUTH_OPEN",
+        "message": "Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      }
+    ]
+  },
+  {
+    "id": 1771730603191,
+    "date": "2026-02-22",
+    "time_start": "08:53:17",
+    "time_end": "08:53:23",
+    "patient": {
+      "name": "John Roberts",
+      "room": "Room 422",
+      "age": 55,
+      "conditions": "COPD",
+      "doctor": "Dr. Smith",
+      "emergency_contact": "+1-763-781-2255"
+    },
+    "duration_min": 0.1,
+    "face_detected_pct": 100.0,
+    "consciousness": {
+      "awake_pct": 100.0,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.315,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [],
+    "activity": []
+  },
+  {
+    "id": 1771731026179,
+    "date": "2026-02-22",
+    "time_start": "09:00:20",
+    "time_end": "09:00:26",
+    "patient": {
+      "name": "Pamela Torres",
+      "room": "Room 292",
+      "age": 37,
+      "conditions": "Obesity",
+      "doctor": "Dr. Brown",
+      "emergency_contact": "+1-509-939-8680"
+    },
+    "duration_min": 0.1,
+    "face_detected_pct": 98.4,
+    "consciousness": {
+      "awake_pct": 98.4,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.355,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 2,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Pamela Torres (Room 292) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Pamela Torres",
+        "room": "Room 292",
+        "timestamp": 1771731025.073088,
+        "time_str": "2026-02-22 09:00:25",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "ANXIETY_MILD",
+        "message": "Pamela Torres (Room 292) \u2014 Mild stress indicators: slightly elevated breathing or restlessness.",
+        "severity": "WARNING",
+        "patient": "Pamela Torres",
+        "room": "Room 292",
+        "timestamp": 1771731024.313815,
+        "time_str": "2026-02-22 09:00:24",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:00:25",
+        "timestamp": 1771731025.362493,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Pamela Torres (Room 292) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:00:24",
+        "timestamp": 1771731024.804829,
+        "type": "ANXIETY_MILD",
+        "message": "Pamela Torres (Room 292) \u2014 Mild stress indicators: slightly elevated breathing or restlessness.",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 1771733285053,
+    "date": "2026-02-22",
+    "time_start": "09:37:45",
+    "time_end": "09:38:05",
+    "patient": {
+      "name": "Andrew Wilson",
+      "room": "Room 414",
+      "age": 53,
+      "conditions": "Sleep Apnea, Hypertension",
+      "doctor": "Dr. Brown",
+      "emergency_contact": "+1-485-474-9942"
+    },
+    "duration_min": 0.3,
+    "face_detected_pct": 99.6,
+    "consciousness": {
+      "awake_pct": 95.7,
+      "drowsy_pct": 3.9,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.338,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 1,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Andrew Wilson (Room 414) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Andrew Wilson",
+        "room": "Room 414",
+        "timestamp": 1771733276.633627,
+        "time_str": "2026-02-22 09:37:56",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:37:57",
+        "timestamp": 1771733277.5350258,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Andrew Wilson (Room 414) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": 1771733459325,
+    "date": "2026-02-22",
+    "time_start": "09:39:42",
+    "time_end": "09:40:59",
+    "patient": {
+      "name": "Amanda Smith",
+      "room": "Room 126",
+      "age": 76,
+      "conditions": "Heart Disease",
+      "doctor": "Dr. Smith",
+      "emergency_contact": "+1-292-332-3648"
+    },
+    "duration_min": 1.3,
+    "face_detected_pct": 100.0,
+    "consciousness": {
+      "awake_pct": 98.8,
+      "drowsy_pct": 1.2,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.348,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 9,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733453.380309,
+        "time_str": "2026-02-22 09:40:53",
+        "sms_sent": false
+      },
+      {
+        "id": 8,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733432.9143019,
+        "time_str": "2026-02-22 09:40:32",
+        "sms_sent": false
+      },
+      {
+        "id": 7,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733423.107952,
+        "time_str": "2026-02-22 09:40:23",
+        "sms_sent": false
+      },
+      {
+        "id": 6,
+        "type": "DROWSY",
+        "message": "Amanda Smith (Room 126) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733421.479787,
+        "time_str": "2026-02-22 09:40:21",
+        "sms_sent": false
+      },
+      {
+        "id": 5,
+        "type": "MOUTH_OPEN",
+        "message": "Amanda Smith (Room 126) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733414.579272,
+        "time_str": "2026-02-22 09:40:14",
+        "sms_sent": false
+      },
+      {
+        "id": 4,
+        "type": "ANXIETY_MODERATE",
+        "message": "Amanda Smith (Room 126) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733403.189203,
+        "time_str": "2026-02-22 09:40:03",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733402.887933,
+        "time_str": "2026-02-22 09:40:02",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733393.0347672,
+        "time_str": "2026-02-22 09:39:53",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Andrew Wilson (Room 414) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Andrew Wilson",
+        "room": "Room 414",
+        "timestamp": 1771733276.633627,
+        "time_str": "2026-02-22 09:37:56",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:40:53",
+        "timestamp": 1771733453.6548858,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:40:33",
+        "timestamp": 1771733433.297241,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:23",
+        "timestamp": 1771733423.467807,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:40:21",
+        "timestamp": 1771733421.848583,
+        "type": "DROWSY",
+        "message": "Amanda Smith (Room 126) \u2014 Patient appears drowsy",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:14",
+        "timestamp": 1771733414.5793788,
+        "type": "MOUTH_OPEN",
+        "message": "Amanda Smith (Room 126) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "09:40:03",
+        "timestamp": 1771733403.509417,
+        "type": "ANXIETY_MODERATE",
+        "message": "Amanda Smith (Room 126) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:03",
+        "timestamp": 1771733403.1891258,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:39:53",
+        "timestamp": 1771733393.365987,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": 1771733467525,
+    "date": "2026-02-22",
+    "time_start": "09:39:42",
+    "time_end": "09:41:07",
+    "patient": {
+      "name": "Amanda Smith",
+      "room": "Room 126",
+      "age": 76,
+      "conditions": "Heart Disease",
+      "doctor": "Dr. Smith",
+      "emergency_contact": "+1-292-332-3648"
+    },
+    "duration_min": 1.4,
+    "face_detected_pct": 100.0,
+    "consciousness": {
+      "awake_pct": 98.8,
+      "drowsy_pct": 1.2,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.348,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 9,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733453.380309,
+        "time_str": "2026-02-22 09:40:53",
+        "sms_sent": false
+      },
+      {
+        "id": 8,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733432.9143019,
+        "time_str": "2026-02-22 09:40:32",
+        "sms_sent": false
+      },
+      {
+        "id": 7,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733423.107952,
+        "time_str": "2026-02-22 09:40:23",
+        "sms_sent": false
+      },
+      {
+        "id": 6,
+        "type": "DROWSY",
+        "message": "Amanda Smith (Room 126) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733421.479787,
+        "time_str": "2026-02-22 09:40:21",
+        "sms_sent": false
+      },
+      {
+        "id": 5,
+        "type": "MOUTH_OPEN",
+        "message": "Amanda Smith (Room 126) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733414.579272,
+        "time_str": "2026-02-22 09:40:14",
+        "sms_sent": false
+      },
+      {
+        "id": 4,
+        "type": "ANXIETY_MODERATE",
+        "message": "Amanda Smith (Room 126) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733403.189203,
+        "time_str": "2026-02-22 09:40:03",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733402.887933,
+        "time_str": "2026-02-22 09:40:02",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Amanda Smith",
+        "room": "Room 126",
+        "timestamp": 1771733393.0347672,
+        "time_str": "2026-02-22 09:39:53",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Andrew Wilson (Room 414) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Andrew Wilson",
+        "room": "Room 414",
+        "timestamp": 1771733276.633627,
+        "time_str": "2026-02-22 09:37:56",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:40:53",
+        "timestamp": 1771733453.6548858,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:40:33",
+        "timestamp": 1771733433.297241,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:23",
+        "timestamp": 1771733423.467807,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:40:21",
+        "timestamp": 1771733421.848583,
+        "type": "DROWSY",
+        "message": "Amanda Smith (Room 126) \u2014 Patient appears drowsy",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:14",
+        "timestamp": 1771733414.5793788,
+        "type": "MOUTH_OPEN",
+        "message": "Amanda Smith (Room 126) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "09:40:03",
+        "timestamp": 1771733403.509417,
+        "type": "ANXIETY_MODERATE",
+        "message": "Amanda Smith (Room 126) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:40:03",
+        "timestamp": 1771733403.1891258,
+        "type": "HEAD_TILTED",
+        "message": "Amanda Smith (Room 126) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:39:53",
+        "timestamp": 1771733393.365987,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Amanda Smith (Room 126) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": 1771733570670,
+    "date": "2026-02-22",
+    "time_start": "09:42:31",
+    "time_end": "09:42:50",
+    "patient": {
+      "name": "Joseph Walker",
+      "room": "Room 103",
+      "age": 57,
+      "conditions": "Hypertension",
+      "doctor": "Dr. Garcia",
+      "emergency_contact": "+1-534-911-5110"
+    },
+    "duration_min": 0.3,
+    "face_detected_pct": 99.6,
+    "consciousness": {
+      "awake_pct": 70.9,
+      "drowsy_pct": 12.0,
+      "unconscious_pct": 16.7
+    },
+    "vitals_avg": {
+      "ear": 0.249,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 4,
+        "type": "UNCONSCIOUS",
+        "message": "Joseph Walker (Room 103) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733564.439295,
+        "time_str": "2026-02-22 09:42:44",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Joseph Walker (Room 103) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.772767,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "ANXIETY_MODERATE",
+        "message": "Joseph Walker (Room 103) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.6418052,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "DROWSY",
+        "message": "Joseph Walker (Room 103) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.641633,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:42:44",
+        "timestamp": 1771733564.439426,
+        "type": "UNCONSCIOUS",
+        "message": "Joseph Walker (Room 103) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:42:43",
+        "timestamp": 1771733563.5385978,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Joseph Walker (Room 103) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:42:42",
+        "timestamp": 1771733562.6418428,
+        "type": "ANXIETY_MODERATE",
+        "message": "Joseph Walker (Room 103) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:42:42",
+        "timestamp": 1771733562.64173,
+        "type": "DROWSY",
+        "message": "Joseph Walker (Room 103) \u2014 Patient appears drowsy",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  {
+    "id": 1771733817859,
+    "date": "2026-02-22",
+    "time_start": "09:43:41",
+    "time_end": "09:46:57",
+    "patient": {
+      "name": "Kathleen Brown",
+      "room": "Room 337",
+      "age": 77,
+      "conditions": "Hypertension",
+      "doctor": "Dr. Smith",
+      "emergency_contact": "+1-239-593-6757"
+    },
+    "duration_min": 3.3,
+    "face_detected_pct": 95.3,
+    "consciousness": {
+      "awake_pct": 94.6,
+      "drowsy_pct": 0.5,
+      "unconscious_pct": 0.2
+    },
+    "vitals_avg": {
+      "ear": 0.385,
+      "breathing_rate_bpm": 58.4,
+      "spo2": 97.9,
+      "spo2_min": 96.5
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 3,
+    "ahi": 531.2,
+    "severity": "SEVERE",
+    "alerts": [
+      {
+        "id": 27,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733814.6613178,
+        "time_str": "2026-02-22 09:46:54",
+        "sms_sent": false
+      },
+      {
+        "id": 26,
+        "type": "FACE_DOWN",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733810.0659761,
+        "time_str": "2026-02-22 09:46:50",
+        "sms_sent": false
+      },
+      {
+        "id": 25,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733805.289984,
+        "time_str": "2026-02-22 09:46:45",
+        "sms_sent": false
+      },
+      {
+        "id": 24,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733805.289829,
+        "time_str": "2026-02-22 09:46:45",
+        "sms_sent": false
+      },
+      {
+        "id": 23,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733790.323406,
+        "time_str": "2026-02-22 09:46:30",
+        "sms_sent": false
+      },
+      {
+        "id": 22,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733784.260479,
+        "time_str": "2026-02-22 09:46:24",
+        "sms_sent": false
+      },
+      {
+        "id": 21,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733753.921333,
+        "time_str": "2026-02-22 09:45:53",
+        "sms_sent": false
+      },
+      {
+        "id": 20,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733750.091022,
+        "time_str": "2026-02-22 09:45:50",
+        "sms_sent": false
+      },
+      {
+        "id": 19,
+        "type": "APNEA_SEVERE",
+        "message": "Kathleen Brown (Room 337) \u2014 Sleep apnea severity is SEVERE (AHI: 178.5). Patient unable to maintain normal breathing during sleep. Immediate medical attention required.",
+        "severity": "EMERGENCY",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733749.687958,
+        "time_str": "2026-02-22 09:45:49",
+        "sms_sent": false
+      },
+      {
+        "id": 18,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733749.086251,
+        "time_str": "2026-02-22 09:45:49",
+        "sms_sent": false
+      },
+      {
+        "id": 17,
+        "type": "UNCONSCIOUS",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733748.187943,
+        "time_str": "2026-02-22 09:45:48",
+        "sms_sent": false
+      },
+      {
+        "id": 16,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733747.186263,
+        "time_str": "2026-02-22 09:45:47",
+        "sms_sent": false
+      },
+      {
+        "id": 15,
+        "type": "DROWSY",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733747.1860769,
+        "time_str": "2026-02-22 09:45:47",
+        "sms_sent": false
+      },
+      {
+        "id": 14,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733723.585686,
+        "time_str": "2026-02-22 09:45:23",
+        "sms_sent": false
+      },
+      {
+        "id": 13,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733709.3200798,
+        "time_str": "2026-02-22 09:45:09",
+        "sms_sent": false
+      },
+      {
+        "id": 12,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733709.3199182,
+        "time_str": "2026-02-22 09:45:09",
+        "sms_sent": false
+      },
+      {
+        "id": 11,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733693.214005,
+        "time_str": "2026-02-22 09:44:53",
+        "sms_sent": false
+      },
+      {
+        "id": 10,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733673.71382,
+        "time_str": "2026-02-22 09:44:33",
+        "sms_sent": false
+      },
+      {
+        "id": 9,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733673.713681,
+        "time_str": "2026-02-22 09:44:33",
+        "sms_sent": false
+      },
+      {
+        "id": 8,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733662.779955,
+        "time_str": "2026-02-22 09:44:22",
+        "sms_sent": false
+      },
+      {
+        "id": 7,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733642.830498,
+        "time_str": "2026-02-22 09:44:02",
+        "sms_sent": false
+      },
+      {
+        "id": 6,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733642.830328,
+        "time_str": "2026-02-22 09:44:02",
+        "sms_sent": false
+      },
+      {
+        "id": 5,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733632.297365,
+        "time_str": "2026-02-22 09:43:52",
+        "sms_sent": false
+      },
+      {
+        "id": 4,
+        "type": "UNCONSCIOUS",
+        "message": "Joseph Walker (Room 103) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733564.439295,
+        "time_str": "2026-02-22 09:42:44",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Joseph Walker (Room 103) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.772767,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "ANXIETY_MODERATE",
+        "message": "Joseph Walker (Room 103) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.6418052,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "DROWSY",
+        "message": "Joseph Walker (Room 103) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.641633,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:46:54",
+        "timestamp": 1771733814.661451,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:46:50",
+        "timestamp": 1771733810.066069,
+        "type": "FACE_DOWN",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:45",
+        "timestamp": 1771733805.2900128,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:45",
+        "timestamp": 1771733805.289912,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:30",
+        "timestamp": 1771733790.323528,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:46:24",
+        "timestamp": 1771733784.26061,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:53",
+        "timestamp": 1771733753.921458,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:50",
+        "timestamp": 1771733750.091105,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:49",
+        "timestamp": 1771733749.688079,
+        "type": "APNEA_SEVERE",
+        "message": "Kathleen Brown (Room 337) \u2014 Sleep apnea severity is SEVERE (AHI: 178.5). Patient unable to maintain normal breathing during sleep. Immediate medical attention required.",
+        "severity": "EMERGENCY"
+      },
+      {
+        "time": "09:45:49",
+        "timestamp": 1771733749.086366,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:48",
+        "timestamp": 1771733748.188069,
+        "type": "UNCONSCIOUS",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:47",
+        "timestamp": 1771733747.186291,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:47",
+        "timestamp": 1771733747.186195,
+        "type": "DROWSY",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient appears drowsy",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:23",
+        "timestamp": 1771733723.58581,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:09",
+        "timestamp": 1771733709.3201091,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:09",
+        "timestamp": 1771733709.320003,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:53",
+        "timestamp": 1771733693.214134,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:44:33",
+        "timestamp": 1771733673.713849,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:33",
+        "timestamp": 1771733673.713755,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:22",
+        "timestamp": 1771733662.780083,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:44:02",
+        "timestamp": 1771733642.8305302,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:02",
+        "timestamp": 1771733642.8304179,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:43:52",
+        "timestamp": 1771733632.297487,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": 1771738892879,
+    "date": "2026-02-22",
+    "time_start": "09:43:41",
+    "time_end": "11:11:32",
+    "patient": {
+      "name": "Kathleen Brown",
+      "room": "Room 337",
+      "age": 77,
+      "conditions": "Hypertension",
+      "doctor": "Dr. Smith",
+      "emergency_contact": "+1-239-593-6757"
+    },
+    "duration_min": 87.9,
+    "face_detected_pct": 95.3,
+    "consciousness": {
+      "awake_pct": 94.6,
+      "drowsy_pct": 0.5,
+      "unconscious_pct": 0.2
+    },
+    "vitals_avg": {
+      "ear": 0.385,
+      "breathing_rate_bpm": 58.4,
+      "spo2": 97.9,
+      "spo2_min": 96.5
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 3,
+    "ahi": 2.1,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 27,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733814.6613178,
+        "time_str": "2026-02-22 09:46:54",
+        "sms_sent": false
+      },
+      {
+        "id": 26,
+        "type": "FACE_DOWN",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733810.0659761,
+        "time_str": "2026-02-22 09:46:50",
+        "sms_sent": false
+      },
+      {
+        "id": 25,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733805.289984,
+        "time_str": "2026-02-22 09:46:45",
+        "sms_sent": false
+      },
+      {
+        "id": 24,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733805.289829,
+        "time_str": "2026-02-22 09:46:45",
+        "sms_sent": false
+      },
+      {
+        "id": 23,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733790.323406,
+        "time_str": "2026-02-22 09:46:30",
+        "sms_sent": false
+      },
+      {
+        "id": 22,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733784.260479,
+        "time_str": "2026-02-22 09:46:24",
+        "sms_sent": false
+      },
+      {
+        "id": 21,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733753.921333,
+        "time_str": "2026-02-22 09:45:53",
+        "sms_sent": false
+      },
+      {
+        "id": 20,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733750.091022,
+        "time_str": "2026-02-22 09:45:50",
+        "sms_sent": false
+      },
+      {
+        "id": 19,
+        "type": "APNEA_SEVERE",
+        "message": "Kathleen Brown (Room 337) \u2014 Sleep apnea severity is SEVERE (AHI: 178.5). Patient unable to maintain normal breathing during sleep. Immediate medical attention required.",
+        "severity": "EMERGENCY",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733749.687958,
+        "time_str": "2026-02-22 09:45:49",
+        "sms_sent": false
+      },
+      {
+        "id": 18,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733749.086251,
+        "time_str": "2026-02-22 09:45:49",
+        "sms_sent": false
+      },
+      {
+        "id": 17,
+        "type": "UNCONSCIOUS",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733748.187943,
+        "time_str": "2026-02-22 09:45:48",
+        "sms_sent": false
+      },
+      {
+        "id": 16,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733747.186263,
+        "time_str": "2026-02-22 09:45:47",
+        "sms_sent": false
+      },
+      {
+        "id": 15,
+        "type": "DROWSY",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733747.1860769,
+        "time_str": "2026-02-22 09:45:47",
+        "sms_sent": false
+      },
+      {
+        "id": 14,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733723.585686,
+        "time_str": "2026-02-22 09:45:23",
+        "sms_sent": false
+      },
+      {
+        "id": 13,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733709.3200798,
+        "time_str": "2026-02-22 09:45:09",
+        "sms_sent": false
+      },
+      {
+        "id": 12,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733709.3199182,
+        "time_str": "2026-02-22 09:45:09",
+        "sms_sent": false
+      },
+      {
+        "id": 11,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733693.214005,
+        "time_str": "2026-02-22 09:44:53",
+        "sms_sent": false
+      },
+      {
+        "id": 10,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733673.71382,
+        "time_str": "2026-02-22 09:44:33",
+        "sms_sent": false
+      },
+      {
+        "id": 9,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733673.713681,
+        "time_str": "2026-02-22 09:44:33",
+        "sms_sent": false
+      },
+      {
+        "id": 8,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733662.779955,
+        "time_str": "2026-02-22 09:44:22",
+        "sms_sent": false
+      },
+      {
+        "id": 7,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733642.830498,
+        "time_str": "2026-02-22 09:44:02",
+        "sms_sent": false
+      },
+      {
+        "id": 6,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733642.830328,
+        "time_str": "2026-02-22 09:44:02",
+        "sms_sent": false
+      },
+      {
+        "id": 5,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Kathleen Brown",
+        "room": "Room 337",
+        "timestamp": 1771733632.297365,
+        "time_str": "2026-02-22 09:43:52",
+        "sms_sent": false
+      },
+      {
+        "id": 4,
+        "type": "UNCONSCIOUS",
+        "message": "Joseph Walker (Room 103) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733564.439295,
+        "time_str": "2026-02-22 09:42:44",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Joseph Walker (Room 103) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.772767,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "ANXIETY_MODERATE",
+        "message": "Joseph Walker (Room 103) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.6418052,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "DROWSY",
+        "message": "Joseph Walker (Room 103) \u2014 Patient appears drowsy",
+        "severity": "WARNING",
+        "patient": "Joseph Walker",
+        "room": "Room 103",
+        "timestamp": 1771733562.641633,
+        "time_str": "2026-02-22 09:42:42",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "09:46:54",
+        "timestamp": 1771733814.661451,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:46:50",
+        "timestamp": 1771733810.066069,
+        "type": "FACE_DOWN",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:45",
+        "timestamp": 1771733805.2900128,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:45",
+        "timestamp": 1771733805.289912,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:46:30",
+        "timestamp": 1771733790.323528,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:46:24",
+        "timestamp": 1771733784.26061,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:53",
+        "timestamp": 1771733753.921458,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:50",
+        "timestamp": 1771733750.091105,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:49",
+        "timestamp": 1771733749.688079,
+        "type": "APNEA_SEVERE",
+        "message": "Kathleen Brown (Room 337) \u2014 Sleep apnea severity is SEVERE (AHI: 178.5). Patient unable to maintain normal breathing during sleep. Immediate medical attention required.",
+        "severity": "EMERGENCY"
+      },
+      {
+        "time": "09:45:49",
+        "timestamp": 1771733749.086366,
+        "type": "HYPOPNEA",
+        "message": "Kathleen Brown (Room 337) \u2014 Low breathing \u2014 5s without normal breath. Reduced airflow detected.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:48",
+        "timestamp": 1771733748.188069,
+        "type": "UNCONSCIOUS",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient may be unconscious \u2014 eyes closed prolonged",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:47",
+        "timestamp": 1771733747.186291,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:47",
+        "timestamp": 1771733747.186195,
+        "type": "DROWSY",
+        "message": "Kathleen Brown (Room 337) \u2014 Patient appears drowsy",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:23",
+        "timestamp": 1771733723.58581,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:45:09",
+        "timestamp": 1771733709.3201091,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:45:09",
+        "timestamp": 1771733709.320003,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:53",
+        "timestamp": 1771733693.214134,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:44:33",
+        "timestamp": 1771733673.713849,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:33",
+        "timestamp": 1771733673.713755,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:22",
+        "timestamp": 1771733662.780083,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "09:44:02",
+        "timestamp": 1771733642.8305302,
+        "type": "ANXIETY_MODERATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:44:02",
+        "timestamp": 1771733642.8304179,
+        "type": "HEAD_TILTED",
+        "message": "Kathleen Brown (Room 337) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "09:43:52",
+        "timestamp": 1771733632.297487,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "Kathleen Brown (Room 337) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  {
+    "id": 1771739030878,
+    "date": "2026-02-22",
+    "time_start": "11:13:22",
+    "time_end": "11:13:50",
+    "patient": {
+      "name": "George Martinez",
+      "room": "Room 412",
+      "age": 30,
+      "conditions": "COPD",
+      "doctor": "Dr. Williams",
+      "emergency_contact": "+1-800-379-1751"
+    },
+    "duration_min": 0.5,
+    "face_detected_pct": 99.2,
+    "consciousness": {
+      "awake_pct": 99.2,
+      "drowsy_pct": 0.0,
+      "unconscious_pct": 0.0
+    },
+    "vitals_avg": {
+      "ear": 0.353,
+      "breathing_rate_bpm": 60.0,
+      "spo2": 98.0,
+      "spo2_min": 98.0
+    },
+    "apnea_count": 0,
+    "hypopnea_count": 0,
+    "ahi": 0.0,
+    "severity": "NORMAL",
+    "alerts": [
+      {
+        "id": 5,
+        "type": "MOUTH_OPEN",
+        "message": "George Martinez (Room 412) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO",
+        "patient": "George Martinez",
+        "room": "Room 412",
+        "timestamp": 1771739024.187915,
+        "time_str": "2026-02-22 11:13:44",
+        "sms_sent": false
+      },
+      {
+        "id": 4,
+        "type": "ANXIETY_MODERATE",
+        "message": "George Martinez (Room 412) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING",
+        "patient": "George Martinez",
+        "room": "Room 412",
+        "timestamp": 1771739015.234779,
+        "time_str": "2026-02-22 11:13:35",
+        "sms_sent": false
+      },
+      {
+        "id": 3,
+        "type": "HEAD_TILTED",
+        "message": "George Martinez (Room 412) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING",
+        "patient": "George Martinez",
+        "room": "Room 412",
+        "timestamp": 1771739015.234636,
+        "time_str": "2026-02-22 11:13:35",
+        "sms_sent": false
+      },
+      {
+        "id": 2,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "George Martinez (Room 412) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL",
+        "patient": "George Martinez",
+        "room": "Room 412",
+        "timestamp": 1771739012.988697,
+        "time_str": "2026-02-22 11:13:32",
+        "sms_sent": false
+      },
+      {
+        "id": 1,
+        "type": "FACE_DOWN",
+        "message": "George Martinez (Room 412) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING",
+        "patient": "George Martinez",
+        "room": "Room 412",
+        "timestamp": 1771739012.988537,
+        "time_str": "2026-02-22 11:13:32",
+        "sms_sent": false
+      }
+    ],
+    "activity": [
+      {
+        "time": "11:13:44",
+        "timestamp": 1771739024.188013,
+        "type": "MOUTH_OPEN",
+        "message": "George Martinez (Room 412) \u2014 Mouth open \u2014 check breathing pattern",
+        "severity": "INFO"
+      },
+      {
+        "time": "11:13:35",
+        "timestamp": 1771739015.234874,
+        "type": "ANXIETY_MODERATE",
+        "message": "George Martinez (Room 412) \u2014 Moderate anxiety/stress indicators detected. Breathing rate: 60.0 BPM, patient appears restless.",
+        "severity": "WARNING"
+      },
+      {
+        "time": "11:13:35",
+        "timestamp": 1771739015.234715,
+        "type": "HEAD_TILTED",
+        "message": "George Martinez (Room 412) \u2014 Head tilted \u2014 potential airway obstruction risk",
+        "severity": "WARNING"
+      },
+      {
+        "time": "11:13:33",
+        "timestamp": 1771739013.8951738,
+        "type": "HIGH_BREATHING_RATE",
+        "message": "George Martinez (Room 412) \u2014 Breathing rate elevated at 60.0 BPM. Possible respiratory distress.",
+        "severity": "CRITICAL"
+      },
+      {
+        "time": "11:13:32",
+        "timestamp": 1771739012.988626,
+        "type": "FACE_DOWN",
+        "message": "George Martinez (Room 412) \u2014 Patient face down \u2014 possible suffocation risk",
+        "severity": "WARNING"
+      }
+    ]
+  }
+]

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard — AI Patient Monitor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hospital: {
+                            cream: '#FAF8F5',
+                            light: '#F0EDE8',
+                            green: '#2D8B5E',
+                            'green-light': '#E8F5EE',
+                            'green-dark': '#1E5F3F',
+                            mint: '#A8E6CF',
+                            teal: '#3AAFA9',
+                            red: '#E63946',
+                            'red-light': '#FFF0F0',
+                            orange: '#F4A261',
+                            'orange-light': '#FFF4E6',
+                            blue: '#457B9D',
+                            'blue-light': '#E8F4FD',
+                            dark: '#1D3557',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F0EDE8; }
+        ::-webkit-scrollbar-thumb { background: #2D8B5E; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-hospital-cream min-h-screen">
+
+<!-- ═══ Top Navigation ═══ -->
+<nav class="bg-hospital-dark text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-hospital-green rounded-xl flex items-center justify-center text-xl">🩺</div>
+            <div>
+                <h1 class="text-lg font-bold">Doctor Monitoring Dashboard</h1>
+                <p class="text-xs text-gray-300">AI Patient Vision System — Clinical View</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="docConnectionStatus" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-sm">
+                <span class="w-2 h-2 rounded-full bg-hospital-green pulse-dot"></span>
+                Live
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-screen-2xl mx-auto px-4 py-6">
+
+    <!-- ═══ Patient Session History (TOP) ═══ -->
+    <div class="bg-white rounded-2xl shadow-md border border-hospital-light mb-6">
+        <div class="px-5 py-3 border-b border-hospital-light flex items-center justify-between">
+            <h3 class="font-semibold text-hospital-dark">📂 Patient Session History</h3>
+            <div class="flex items-center gap-2">
+                <span id="sessionCount" class="text-xs px-2 py-0.5 rounded-full bg-hospital-blue-light text-hospital-blue font-medium">0 sessions</span>
+                <button onclick="loadSessions()" class="px-3 py-1.5 bg-hospital-green text-white rounded-lg text-xs font-medium hover:bg-hospital-green-dark transition">
+                    🔄 Refresh
+                </button>
+                <button onclick="clearSessions()" class="px-3 py-1.5 bg-hospital-red text-white rounded-lg text-xs font-medium hover:bg-red-700 transition">
+                    🗑 Clear All
+                </button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-hospital-light text-gray-600">
+                    <tr>
+                        <th class="text-left px-4 py-2.5 font-medium">Date</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Patient</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Room</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Duration</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Avg SpO₂</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Min SpO₂</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Avg BPM</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Apnea</th>
+                        <th class="text-left px-4 py-2.5 font-medium">AHI</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Severity</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Consciousness</th>
+                        <th class="text-left px-4 py-2.5 font-medium">Alerts</th>
+                        <th class="text-left px-4 py-2.5 font-medium"></th>
+                    </tr>
+                </thead>
+                <tbody id="sessionsTableBody" class="divide-y divide-gray-100">
+                    <tr><td colspan="13" class="px-4 py-8 text-center text-gray-400">No sessions recorded yet. Start monitoring to collect data.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Expanded Session Detail (hidden by default) -->
+    <div id="sessionDetailPanel" class="bg-white rounded-2xl shadow-md border border-hospital-light mb-6 hidden">
+        <div class="px-5 py-3 border-b border-hospital-light flex items-center justify-between">
+            <h3 class="font-semibold text-hospital-dark">📋 Session Detail — <span id="sessionDetailTitle">...</span></h3>
+            <button onclick="closeSessionDetail()" class="px-3 py-1.5 bg-gray-200 text-gray-600 rounded-lg text-xs font-medium hover:bg-gray-300 transition">✕ Close</button>
+        </div>
+        <div class="p-5" id="sessionDetailContent"></div>
+    </div>
+
+    <!-- ═══ Live Monitoring Section ═══ -->
+    <div class="mb-6">
+        <div id="liveSectionContent" class="mt-4">
+
+    <!-- Grid: Live Feed + Real-time Vitals -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+
+        <!-- Live Feed (small) -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-hospital-light">
+            <div class="px-4 py-2 border-b border-hospital-light text-sm font-semibold text-hospital-dark flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-hospital-red pulse-dot"></span>
+                Live Feed
+            </div>
+            <div class="bg-gray-900 aspect-video flex items-center justify-center">
+                <img id="docVideoFeed" src="" alt="Feed" class="w-full h-full object-contain hidden">
+                <span class="text-gray-500 text-xs" id="docFeedPlaceholder">Start monitoring</span>
+            </div>
+        </div>
+
+        <!-- Vitals Cards -->
+        <div class="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- EAR -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light" id="docEarCard">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">EAR</div>
+                <div class="text-3xl font-bold text-hospital-dark" id="docEarValue">0.00</div>
+                <div class="text-xs mt-1" id="docEarLabel">
+                    <span class="px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium">Normal</span>
+                </div>
+            </div>
+            <!-- Breathing -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Breathing</div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-3xl font-bold text-hospital-dark" id="docBrValue">0</span>
+                    <span class="text-xs text-gray-400">BPM</span>
+                </div>
+                <div class="text-xs mt-1" id="docBrLabel">
+                    <span class="px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium">Normal</span>
+                </div>
+            </div>
+            <!-- SpO2 -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">SpO₂</div>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-3xl font-bold text-hospital-dark" id="docSpo2Value">98</span>
+                    <span class="text-xs text-gray-400">%</span>
+                </div>
+                <div class="text-xs mt-1" id="docSpo2Label">
+                    <span class="px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium">Normal</span>
+                </div>
+            </div>
+            <!-- Consciousness -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Consciousness</div>
+                <div class="text-2xl font-bold text-hospital-green" id="docConsValue">AWAKE</div>
+                <div class="text-xs text-gray-400 mt-1">Head: <span id="docHeadPos">--</span></div>
+            </div>
+            <!-- Apnea Events -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Apnea Events</div>
+                <div class="text-3xl font-bold text-hospital-dark" id="docApneaCount">0</div>
+                <div class="text-xs text-gray-400 mt-1">AHI: <span id="docAHI" class="font-bold">0</span></div>
+            </div>
+            <!-- Hypopnea Events -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Hypopnea</div>
+                <div class="text-3xl font-bold text-hospital-dark" id="docHypopneaCount">0</div>
+                <div class="text-xs text-gray-400 mt-1">Low breathing events</div>
+            </div>
+            <!-- Severity -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Severity</div>
+                <div class="text-2xl font-bold text-hospital-green" id="docSeverity">NORMAL</div>
+                <div class="text-xs text-gray-400 mt-1">Based on AHI Index</div>
+            </div>
+            <!-- Body Position -->
+            <div class="bg-white rounded-2xl shadow-md p-4 border border-hospital-light">
+                <div class="text-xs font-semibold text-gray-400 uppercase mb-1">Body Position</div>
+                <div class="text-2xl font-bold text-hospital-dark" id="docBodyPos">--</div>
+                <div class="text-xs text-gray-400 mt-1">Mouth: <span id="docMouth">Closed</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark mb-3">📊 Breathing Rate Trend</h3>
+            <canvas id="docBreathingChart" height="180"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark mb-3">📊 SpO₂ Trend</h3>
+            <canvas id="docSpo2Chart" height="180"></canvas>
+        </div>
+    </div>
+
+    <!-- Consciousness Distribution + Doctor Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- Consciousness Pie -->
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-hospital-light">
+            <h3 class="font-semibold text-hospital-dark mb-3">🧠 Consciousness Distribution</h3>
+            <canvas id="consPieChart" height="200"></canvas>
+        </div>
+
+        <!-- Doctor Summary -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-md border border-hospital-light">
+            <div class="px-5 py-3 border-b border-hospital-light">
+                <h3 class="font-semibold text-hospital-dark">📋 Doctor's Summary Report</h3>
+            </div>
+            <div class="p-5" id="doctorSummaryContent">
+                <p class="text-gray-400 text-sm">Summary will appear when monitoring data is collected...</p>
+            </div>
+            <div class="px-5 pb-4">
+                <button onclick="refreshDoctorSummary()" class="px-4 py-2 bg-hospital-green text-white rounded-lg text-sm font-medium hover:bg-hospital-green-dark transition">
+                    🔄 Refresh Summary
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert History & Activity Log -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Critical Alerts -->
+        <div class="bg-white rounded-2xl shadow-md border border-hospital-light">
+            <div class="px-5 py-3 border-b border-hospital-light flex items-center justify-between">
+                <h3 class="font-semibold text-hospital-dark">🚨 Critical Alerts</h3>
+                <span id="docAlertCount" class="text-xs px-2 py-0.5 rounded-full bg-hospital-red-light text-hospital-red font-medium">0</span>
+            </div>
+            <div class="p-4 max-h-80 overflow-y-auto" id="docAlertList">
+                <p class="text-gray-400 text-sm text-center py-6">No critical alerts</p>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="bg-white rounded-2xl shadow-md border border-hospital-light">
+            <div class="px-5 py-3 border-b border-hospital-light">
+                <h3 class="font-semibold text-hospital-dark">📝 Activity Log</h3>
+            </div>
+            <div class="p-4 max-h-80 overflow-y-auto" id="docActivityLog">
+                <p class="text-gray-400 text-sm text-center py-6">No activity recorded</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AHI Reference -->
+    <div class="bg-white rounded-2xl shadow-md border border-hospital-light p-5 mb-6">
+        <h3 class="font-semibold text-hospital-dark mb-3">📖 Apnea-Hypopnea Index (AHI) Reference</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-hospital-green-light border border-hospital-green/20">
+                <div class="font-bold text-hospital-green">Normal (0–4)</div>
+                <div class="text-xs text-gray-600 mt-1">No action needed</div>
+            </div>
+            <div class="p-3 rounded-xl bg-yellow-50 border border-yellow-200">
+                <div class="font-bold text-yellow-700">Mild (5–14)</div>
+                <div class="text-xs text-gray-600 mt-1">Monitor + lifestyle changes</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hospital-orange-light border border-orange-200">
+                <div class="font-bold text-orange-600">Moderate (15–29)</div>
+                <div class="text-xs text-gray-600 mt-1">CPAP therapy recommended</div>
+            </div>
+            <div class="p-3 rounded-xl bg-hospital-red-light border border-red-200">
+                <div class="font-bold text-hospital-red">Severe (30+)</div>
+                <div class="text-xs text-gray-600 mt-1">Immediate medical attention</div>
+            </div>
+        </div>
+    </div>
+
+        </div><!-- end liveSectionContent -->
+    </div><!-- end Live Monitoring Section -->
+
+</main>
+
+<footer class="bg-hospital-dark text-gray-400 py-4 text-center text-xs">
+    Doctor Monitoring Dashboard · AI Patient Vision System · Confidential Medical Data
+</footer>
+
+<!-- Alert Toast Container -->
+<div id="docToastContainer" class="fixed top-20 right-4 z-50 space-y-3 w-96"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// Doctor Dashboard JavaScript
+// ═══════════════════════════════════════════════════════════════
+
+const socket = io();
+let isMonitoring = false;
+
+// Charts
+let docBreathingChart, docSpo2Chart, consPieChart;
+const breathingData = { labels: [], data: [] };
+const spo2Data = { labels: [], data: [] };
+
+function initCharts() {
+    const chartOpts = {
+        responsive: true,
+        animation: { duration: 0 },
+        scales: {
+            x: { display: false },
+            y: { beginAtZero: false }
+        },
+        plugins: { legend: { display: false } }
+    };
+
+    docBreathingChart = new Chart(document.getElementById('docBreathingChart'), {
+        type: 'line',
+        data: {
+            labels: breathingData.labels,
+            datasets: [{
+                data: breathingData.data,
+                borderColor: '#3AAFA9',
+                backgroundColor: 'rgba(58,175,169,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+                borderWidth: 2,
+            }]
+        },
+        options: { ...chartOpts, scales: { ...chartOpts.scales, y: { min: 0, max: 30 } } }
+    });
+
+    docSpo2Chart = new Chart(document.getElementById('docSpo2Chart'), {
+        type: 'line',
+        data: {
+            labels: spo2Data.labels,
+            datasets: [{
+                data: spo2Data.data,
+                borderColor: '#457B9D',
+                backgroundColor: 'rgba(69,123,157,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+                borderWidth: 2,
+            }]
+        },
+        options: { ...chartOpts, scales: { ...chartOpts.scales, y: { min: 85, max: 100 } } }
+    });
+
+    consPieChart = new Chart(document.getElementById('consPieChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Awake', 'Drowsy', 'Unconscious'],
+            datasets: [{
+                data: [100, 0, 0],
+                backgroundColor: ['#2D8B5E', '#F4A261', '#E63946'],
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+}
+
+// Socket events
+socket.on('vitals', (data) => {
+    updateDocVitals(data);
+});
+
+socket.on('alert', (data) => {
+    showDocToast(data);
+});
+
+socket.on('status', (data) => {
+    isMonitoring = data.monitoring_active;
+    updateLiveSectionIndicator(isMonitoring);
+    if (isMonitoring) {
+        document.getElementById('docVideoFeed').src = '/video_feed_poll';
+        document.getElementById('docVideoFeed').classList.remove('hidden');
+        document.getElementById('docFeedPlaceholder').classList.add('hidden');
+    } else {
+        // Refresh sessions when monitoring stops (new session saved)
+        loadSessions();
+    }
+});
+
+function updateDocVitals(d) {
+    // Values
+    document.getElementById('docEarValue').textContent = (d.ear || 0).toFixed(2);
+    document.getElementById('docBrValue').textContent = d.breathing_rate || 0;
+    document.getElementById('docSpo2Value').textContent = d.spo2 || 98;
+    document.getElementById('docConsValue').textContent = d.consciousness || 'AWAKE';
+    document.getElementById('docApneaCount').textContent = d.apnea_count || 0;
+    document.getElementById('docHypopneaCount').textContent = d.hypopnea_count || 0;
+    document.getElementById('docAHI').textContent = d.ahi || 0;
+    document.getElementById('docSeverity').textContent = d.severity || 'NORMAL';
+    document.getElementById('docHeadPos').textContent = d.head_position || '--';
+    document.getElementById('docBodyPos').textContent = d.body_position || '--';
+    document.getElementById('docMouth').textContent = d.mouth_open ? 'Open' : 'Closed';
+
+    // Severity color
+    const sevEl = document.getElementById('docSeverity');
+    const sev = (d.severity || 'NORMAL').toUpperCase();
+    sevEl.className = 'text-2xl font-bold ' + ({
+        'NORMAL': 'text-hospital-green',
+        'MILD': 'text-yellow-600',
+        'MODERATE': 'text-orange-600',
+        'SEVERE': 'text-hospital-red'
+    }[sev] || 'text-hospital-green');
+
+    // Consciousness color
+    const consEl = document.getElementById('docConsValue');
+    const cons = (d.consciousness || 'AWAKE').toUpperCase();
+    consEl.className = 'text-2xl font-bold ' + ({
+        'AWAKE': 'text-hospital-green',
+        'DROWSY': 'text-orange-600',
+        'UNCONSCIOUS': 'text-hospital-red'
+    }[cons] || 'text-hospital-green');
+
+    // EAR card
+    const earCard = document.getElementById('docEarCard');
+    const earLabel = document.getElementById('docEarLabel');
+    if (d.ear < 0.2) {
+        earCard.classList.add('border-hospital-red');
+        earLabel.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-hospital-red-light text-hospital-red font-medium">Eyes Closed</span>';
+    } else {
+        earCard.classList.remove('border-hospital-red');
+        earLabel.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-hospital-green-light text-hospital-green font-medium">Normal</span>';
+    }
+
+    // Charts
+    const now = d.timestamp || new Date().toLocaleTimeString();
+    breathingData.labels.push(now);
+    breathingData.data.push(d.breathing_rate || 0);
+    if (breathingData.labels.length > 100) { breathingData.labels.shift(); breathingData.data.shift(); }
+    docBreathingChart.update();
+
+    spo2Data.labels.push(now);
+    spo2Data.data.push(d.spo2 || 98);
+    if (spo2Data.labels.length > 100) { spo2Data.labels.shift(); spo2Data.data.shift(); }
+    docSpo2Chart.update();
+}
+
+function showDocToast(alert) {
+    const container = document.getElementById('docToastContainer');
+    const colors = {
+        'CRITICAL': 'bg-hospital-red text-white',
+        'EMERGENCY': 'bg-hospital-red text-white',
+        'WARNING': 'bg-hospital-orange text-white',
+        'INFO': 'bg-hospital-blue text-white',
+    };
+    const div = document.createElement('div');
+    div.className = `${colors[alert.severity] || colors.INFO} px-4 py-3 rounded-xl shadow-lg text-sm font-medium`;
+    div.style.animation = 'slideIn 0.4s ease-out';
+    div.innerHTML = `<div class="font-bold">${alert.severity}: ${alert.type}</div><div class="text-xs mt-1 opacity-90">${alert.message}</div><div class="text-xs mt-1 opacity-75">${alert.time}</div>`;
+    container.prepend(div);
+    setTimeout(() => div.remove(), 8000);
+}
+
+function refreshDoctorSummary() {
+    fetch('/api/doctor/summary')
+        .then(r => r.json())
+        .then(data => {
+            const el = document.getElementById('doctorSummaryContent');
+            const p = data.patient || {};
+            const v = data.vitals_avg || {};
+            const c = data.consciousness || {};
+
+            const setEl = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
+            setEl('docPatientName', p.name || '--');
+            setEl('docPatientRoom', p.room || '--');
+            setEl('docPatientAge', p.age || '--');
+            setEl('docPatientConditions', p.conditions || '--');
+            setEl('docMonitorDuration', (data.monitoring_duration_min || 0) + ' min');
+            setEl('docFaceDetectPct', (data.face_detected_pct || 0) + '%');
+
+            // Update pie chart
+            consPieChart.data.datasets[0].data = [c.awake_pct || 0, c.drowsy_pct || 0, c.unconscious_pct || 0];
+            consPieChart.update();
+
+            el.innerHTML = `
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div class="p-3 bg-hospital-cream rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Avg EAR</div>
+                        <div class="text-lg font-bold text-hospital-dark">${v.ear || 0}</div>
+                    </div>
+                    <div class="p-3 bg-hospital-cream rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Avg Breathing</div>
+                        <div class="text-lg font-bold text-hospital-dark">${v.breathing_rate_bpm || 0} BPM</div>
+                    </div>
+                    <div class="p-3 bg-hospital-cream rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Avg SpO₂</div>
+                        <div class="text-lg font-bold text-hospital-dark">${v.spo2 || 98}%</div>
+                    </div>
+                    <div class="p-3 bg-hospital-cream rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Min SpO₂</div>
+                        <div class="text-lg font-bold ${v.spo2_min < 92 ? 'text-hospital-red' : 'text-hospital-dark'}">${v.spo2_min || 98}%</div>
+                    </div>
+                    <div class="p-3 bg-hospital-green-light rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Awake</div>
+                        <div class="text-lg font-bold text-hospital-green">${c.awake_pct || 0}%</div>
+                    </div>
+                    <div class="p-3 bg-hospital-orange-light rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Drowsy</div>
+                        <div class="text-lg font-bold text-orange-600">${c.drowsy_pct || 0}%</div>
+                    </div>
+                    <div class="p-3 bg-hospital-red-light rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Unconscious</div>
+                        <div class="text-lg font-bold text-hospital-red">${c.unconscious_pct || 0}%</div>
+                    </div>
+                    <div class="p-3 bg-hospital-cream rounded-lg">
+                        <div class="text-xs text-gray-400 uppercase">Duration</div>
+                        <div class="text-lg font-bold text-hospital-dark">${data.monitoring_duration_min || 0} min</div>
+                    </div>
+                </div>
+            `;
+        });
+
+    // Load alerts
+    fetch('/api/alerts?n=20')
+        .then(r => r.json())
+        .then(alerts => {
+            const el = document.getElementById('docAlertList');
+            if (!alerts.length) return;
+            const critical = alerts.filter(a => a.severity === 'CRITICAL' || a.severity === 'EMERGENCY');
+            document.getElementById('docAlertCount').textContent = critical.length;
+            el.innerHTML = alerts.map(a => `
+                <div class="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
+                    <span class="mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${
+                        a.severity === 'CRITICAL' ? 'bg-hospital-red' :
+                        a.severity === 'WARNING' ? 'bg-hospital-orange' : 'bg-hospital-blue'
+                    }"></span>
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-hospital-dark">${a.type}</div>
+                        <div class="text-xs text-gray-500">${a.message}</div>
+                        <div class="text-xs text-gray-400 mt-0.5">${a.time_str} ${a.sms_sent ? '📱 SMS' : ''}</div>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+    // Load activity
+    fetch('/api/doctor/activity?n=30')
+        .then(r => r.json())
+        .then(acts => {
+            const el = document.getElementById('docActivityLog');
+            if (!acts.length) return;
+            el.innerHTML = acts.map(a => `
+                <div class="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
+                    <span class="text-xs text-gray-400 w-16 flex-shrink-0">${a.time}</span>
+                    <div class="flex-1">
+                        <span class="text-xs px-1.5 py-0.5 rounded font-medium ${
+                            a.severity === 'CRITICAL' ? 'bg-hospital-red-light text-hospital-red' :
+                            a.severity === 'WARNING' ? 'bg-hospital-orange-light text-orange-600' :
+                            'bg-hospital-blue-light text-hospital-blue'
+                        }">${a.type}</span>
+                        <span class="text-xs text-gray-600 ml-2">${a.message}</span>
+                    </div>
+                </div>
+            `).join('');
+        });
+}
+
+// Init
+initCharts();
+refreshDoctorSummary();
+loadSessions();
+setInterval(refreshDoctorSummary, 10000);
+setInterval(loadSessions, 15000); // Auto-refresh sessions
+
+// Live section always visible
+let liveSectionOpen = true;
+
+function toggleLiveSection() { /* disabled — section always visible */ }
+
+function updateLiveSectionIndicator(active) { /* no-op — indicators removed */ }
+
+// Check status and auto-stop monitoring when doctor dashboard is opened
+fetch('/api/status').then(r => r.json()).then(s => {
+    if (s.monitoring_active) {
+        // Auto-stop monitoring when switching to doctor dashboard
+        fetch('/api/stop', { method: 'POST' })
+            .then(() => {
+                console.log('Monitoring auto-stopped when entering doctor dashboard');
+                // Refresh sessions after stop to show the newly saved session
+                setTimeout(() => loadSessions(), 1000);
+            });
+    }
+});
+
+// ═══════════════════════════════════════════════════════════════
+// Patient Session History
+// ═══════════════════════════════════════════════════════════════
+
+function loadSessions() {
+    fetch('/api/doctor/sessions')
+        .then(r => r.json())
+        .then(sessions => {
+            const tbody = document.getElementById('sessionsTableBody');
+            document.getElementById('sessionCount').textContent = sessions.length + ' session' + (sessions.length !== 1 ? 's' : '');
+
+            if (!sessions.length) {
+                tbody.innerHTML = '<tr><td colspan="13" class="px-4 py-8 text-center text-gray-400">No sessions recorded yet. Start monitoring to collect data.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sessions.map((s, i) => {
+                const p = s.patient || {};
+                const v = s.vitals_avg || {};
+                const c = s.consciousness || {};
+                const sevColor = {
+                    'NORMAL': 'text-hospital-green bg-hospital-green-light',
+                    'MILD': 'text-yellow-700 bg-yellow-50',
+                    'MODERATE': 'text-orange-600 bg-hospital-orange-light',
+                    'SEVERE': 'text-hospital-red bg-hospital-red-light'
+                }[s.severity] || 'text-hospital-green bg-hospital-green-light';
+                const alertCount = (s.alerts || []).length;
+                const consStr = `${c.awake_pct || 0}% awake`;
+                const spo2Color = (v.spo2_min || 98) < 92 ? 'text-hospital-red font-bold' : 'text-hospital-dark';
+
+                return `
+                <tr class="hover:bg-hospital-cream/50 transition cursor-pointer" onclick="showSessionDetail(${i})">
+                    <td class="px-4 py-3">
+                        <div class="font-medium text-hospital-dark">${s.date || '--'}</div>
+                        <div class="text-xs text-gray-400">${s.time_start || ''} – ${s.time_end || ''}</div>
+                    </td>
+                    <td class="px-4 py-3 font-medium text-hospital-dark">${p.name || '--'}</td>
+                    <td class="px-4 py-3 text-gray-500">${p.room || '--'}</td>
+                    <td class="px-4 py-3"><span class="font-medium">${s.duration_min || 0}</span> <span class="text-xs text-gray-400">min</span></td>
+                    <td class="px-4 py-3 font-medium">${v.spo2 || 98}%</td>
+                    <td class="px-4 py-3 ${spo2Color}">${v.spo2_min || 98}%</td>
+                    <td class="px-4 py-3">${v.breathing_rate_bpm || 0} <span class="text-xs text-gray-400">BPM</span></td>
+                    <td class="px-4 py-3"><span class="font-medium">${s.apnea_count || 0}</span><span class="text-xs text-gray-400"> / ${s.hypopnea_count || 0}</span></td>
+                    <td class="px-4 py-3 font-bold">${s.ahi || 0}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${sevColor}">${s.severity || 'NORMAL'}</span></td>
+                    <td class="px-4 py-3 text-xs text-gray-500">${consStr}</td>
+                    <td class="px-4 py-3">
+                        ${alertCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-hospital-red-light text-hospital-red">${alertCount}</span>` : '<span class="text-gray-300">0</span>'}
+                    </td>
+                    <td class="px-4 py-3 text-hospital-green text-xs font-medium">View →</td>
+                </tr>`;
+            }).join('');
+
+            // Store sessions globally for detail view
+            window._sessions = sessions;
+        });
+}
+
+function showSessionDetail(idx) {
+    const s = window._sessions[idx];
+    if (!s) return;
+    const panel = document.getElementById('sessionDetailPanel');
+    const content = document.getElementById('sessionDetailContent');
+    const title = document.getElementById('sessionDetailTitle');
+    const p = s.patient || {};
+    const v = s.vitals_avg || {};
+    const c = s.consciousness || {};
+
+    title.textContent = `${p.name || 'Patient'} — ${s.date} (${s.time_start} – ${s.time_end})`;
+
+    let alertsHTML = '';
+    if (s.alerts && s.alerts.length) {
+        alertsHTML = s.alerts.map(a => `
+            <div class="flex items-start gap-2 py-1.5 border-b border-gray-50 last:border-0">
+                <span class="mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${
+                    a.severity === 'CRITICAL' ? 'bg-hospital-red' :
+                    a.severity === 'WARNING' ? 'bg-hospital-orange' : 'bg-hospital-blue'
+                }"></span>
+                <div class="flex-1">
+                    <span class="text-xs font-medium text-hospital-dark">${a.type}</span>
+                    <span class="text-xs text-gray-500 ml-1">${a.message}</span>
+                    <span class="text-xs text-gray-400 ml-2">${a.time_str || ''}</span>
+                </div>
+            </div>
+        `).join('');
+    } else {
+        alertsHTML = '<p class="text-gray-400 text-xs py-2">No alerts during this session</p>';
+    }
+
+    let activityHTML = '';
+    if (s.activity && s.activity.length) {
+        activityHTML = s.activity.map(a => `
+            <div class="flex items-start gap-2 py-1.5 border-b border-gray-50 last:border-0">
+                <span class="text-xs text-gray-400 w-14 flex-shrink-0">${a.time || ''}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded font-medium ${
+                    a.severity === 'CRITICAL' ? 'bg-hospital-red-light text-hospital-red' :
+                    a.severity === 'WARNING' ? 'bg-hospital-orange-light text-orange-600' :
+                    'bg-hospital-blue-light text-hospital-blue'
+                }">${a.type}</span>
+                <span class="text-xs text-gray-600">${a.message}</span>
+            </div>
+        `).join('');
+    } else {
+        activityHTML = '<p class="text-gray-400 text-xs py-2">No activity during this session</p>';
+    }
+
+    content.innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-5">
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">Patient</div>
+                <div class="text-sm font-bold text-hospital-dark">${p.name || '--'}</div>
+                <div class="text-xs text-gray-500">${p.room || ''} · Age: ${p.age || '--'}</div>
+            </div>
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">Duration</div>
+                <div class="text-lg font-bold text-hospital-dark">${s.duration_min || 0} min</div>
+            </div>
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">Avg SpO₂</div>
+                <div class="text-lg font-bold text-hospital-dark">${v.spo2 || 98}%</div>
+            </div>
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">Min SpO₂</div>
+                <div class="text-lg font-bold ${(v.spo2_min || 98) < 92 ? 'text-hospital-red' : 'text-hospital-dark'}">${v.spo2_min || 98}%</div>
+            </div>
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">Avg Breathing</div>
+                <div class="text-lg font-bold text-hospital-dark">${v.breathing_rate_bpm || 0} BPM</div>
+            </div>
+            <div class="p-3 bg-hospital-cream rounded-lg">
+                <div class="text-xs text-gray-400 uppercase">AHI / Severity</div>
+                <div class="text-lg font-bold text-hospital-dark">${s.ahi || 0}</div>
+                <div class="text-xs font-medium ${
+                    s.severity === 'SEVERE' ? 'text-hospital-red' :
+                    s.severity === 'MODERATE' ? 'text-orange-600' :
+                    s.severity === 'MILD' ? 'text-yellow-700' : 'text-hospital-green'
+                }">${s.severity || 'NORMAL'}</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+            <div class="p-3 bg-hospital-green-light rounded-lg text-center">
+                <div class="text-xs text-gray-400 uppercase">Awake</div>
+                <div class="text-xl font-bold text-hospital-green">${c.awake_pct || 0}%</div>
+            </div>
+            <div class="p-3 bg-hospital-orange-light rounded-lg text-center">
+                <div class="text-xs text-gray-400 uppercase">Drowsy</div>
+                <div class="text-xl font-bold text-orange-600">${c.drowsy_pct || 0}%</div>
+            </div>
+            <div class="p-3 bg-hospital-red-light rounded-lg text-center">
+                <div class="text-xs text-gray-400 uppercase">Unconscious</div>
+                <div class="text-xl font-bold text-hospital-red">${c.unconscious_pct || 0}%</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div>
+                <h4 class="text-sm font-semibold text-hospital-dark mb-2">🚨 Alerts (${(s.alerts || []).length})</h4>
+                <div class="max-h-60 overflow-y-auto bg-hospital-cream rounded-lg p-3">${alertsHTML}</div>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-hospital-dark mb-2">📝 Activity Log (${(s.activity || []).length})</h4>
+                <div class="max-h-60 overflow-y-auto bg-hospital-cream rounded-lg p-3">${activityHTML}</div>
+            </div>
+        </div>
+    `;
+
+    panel.classList.remove('hidden');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeSessionDetail() {
+    document.getElementById('sessionDetailPanel').classList.add('hidden');
+}
+
+function clearSessions() {
+    if (!confirm('Clear all saved patient session history? This cannot be undone.')) return;
+    fetch('/api/doctor/sessions/clear', { method: 'POST' })
+        .then(() => {
+            loadSessions();
+            closeSessionDetail();
+        });
+}
+</script>
+</body>
+</html>
